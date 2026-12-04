@@ -1,3 +1,14 @@
+It is a chase game or a running game made by monster(Abhishek Kumar), Tested by- Manas Pandey, Aman Gupta . It is totally made do fun and on fictional bases . enjoy the game .
+
+
+
+
+
+
+
+
+
+
 # Campus Escape – The Shorts Run (Angular + Three.js)
 
 Run out of the main gate in shorts while 70 guards shout "Why are you wearing shorts?!" and "Where is your ID?!".
