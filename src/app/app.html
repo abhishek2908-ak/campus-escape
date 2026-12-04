@@ -1,0 +1,71 @@
+<main class="stage">
+  @if (game.mode() === '3d') {
+    <app-game-3d />
+  } @else {
+    <app-game-canvas />
+  }
+
+  @if (playing()) {
+    <app-hud />
+  }
+
+  @switch (game.status()) {
+    @case ('menu') {
+      <section class="card" aria-labelledby="t">
+        <p class="kicker">VIT Bhopal edition</p>
+        <h1 id="t">Campus Escape<span>The Shorts Run</span></h1>
+        <p class="story">
+          You walked out in <strong>shorts</strong> with no <strong>ID</strong>. Now
+          <strong>{{ game.guardTotal }} guards</strong> from every block are on the lookout. Cross the
+          whole campus and run out of the <strong>main gate</strong> before you collect three warning
+          slips.
+        </p>
+        <ul class="tips">
+          <li><kbd>W A S D</kbd> / arrows – run &nbsp;·&nbsp; <kbd>Shift</kbd> – sprint (tires you out)</li>
+          <li>3D: <kbd>Q</kbd> <kbd>E</kbd> or drag the mouse to turn the camera</li>
+          <li>Touch: left thumb moves, right thumb turns the camera, hold <b>SPRINT</b></li>
+          <li>Buildings block sight – break line of sight and guards lose you</li>
+          <li>🚲 Cycles give a speed boost &nbsp;·&nbsp; 🪪 Spare IDs cover one catch</li>
+          <li>Radio alert: one guard spotting you wakes up the ones nearby</li>
+        </ul>
+        <button type="button" class="primary" (click)="game.play('3d')">▶ Play 3D night run</button>
+        <button type="button" class="ghost" (click)="game.play('2d')">Play 2D map version</button>
+        <p class="best">Best escape: <b>{{ bestText() }}</b></p>
+      </section>
+    }
+    @case ('paused') {
+      <section class="card small" aria-labelledby="p">
+        <h2 id="p">Paused</h2>
+        <button type="button" class="primary" (click)="game.resume()">Resume</button>
+        <button type="button" class="ghost" (click)="game.start()">Restart</button>
+      </section>
+    }
+    @case ('won') {
+      <section class="card win" aria-labelledby="w">
+        <h2 id="w">You are free! 🎉</h2>
+        <p class="story">Out of the main gate, shorts and all.</p>
+        <p class="big">{{ resultTime() }}</p>
+        @if (game.newBest()) {
+          <p class="badge">New best time!</p>
+        } @else {
+          <p class="best">Best escape: <b>{{ bestText() }}</b></p>
+        }
+        <p class="meta">
+          Warning slips: {{ game.result()?.warnings }} · Most guards chasing at once:
+          {{ game.result()?.peakChasers }}
+        </p>
+        <button type="button" class="primary" (click)="game.start()">Run again</button>
+      </section>
+    }
+    @case ('lost') {
+      <section class="card lose" aria-labelledby="l">
+        <h2 id="l">Busted! 📄📄📄</h2>
+        <p class="story">Three warning slips. Report to the proctor's office with your ID and some trousers.</p>
+        <p class="meta">
+          You lasted {{ resultTime() }} · Most guards chasing at once: {{ game.result()?.peakChasers }}
+        </p>
+        <button type="button" class="primary" (click)="game.start()">Try again</button>
+      </section>
+    }
+  }
+</main>

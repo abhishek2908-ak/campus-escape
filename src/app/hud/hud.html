@@ -1,0 +1,72 @@
+<div class="top" aria-live="off">
+  <div class="chip" title="Time">⏱ {{ game.timeText() }}</div>
+  <div class="chip" [attr.aria-label]="'Warning slips ' + game.hud().warnings + ' of ' + game.maxWarnings">
+    @for (used of slips(); track $index) {
+      <span class="slip" [class.used]="used">📄</span>
+    }
+  </div>
+  @if (game.hud().shields > 0) {
+    <div class="chip id">🪪 ×{{ game.hud().shields }}</div>
+  }
+  <div class="chip" [class.hot]="game.hud().chasing > 0">
+    🚨 {{ game.hud().chasing }} chasing <small>/ {{ game.guardTotal }}</small>
+  </div>
+  <div class="chip gate">🚪 {{ game.hud().gateMeters }} m</div>
+</div>
+
+<div class="side">
+  <button type="button" class="round" (click)="game.pause()" aria-label="Pause">⏸</button>
+  <button
+    type="button"
+    class="round"
+    [class.off]="!game.voiceOn()"
+    (click)="game.toggleVoice()"
+    [attr.aria-pressed]="game.voiceOn()"
+    aria-label="Toggle guard voices"
+  >
+    {{ game.voiceOn() ? '🔊' : '🔇' }}
+  </button>
+</div>
+
+@for (key of [zoneKey()]; track key) {
+  @if (game.zone(); as z) {
+    <figure class="zone">
+      <img [src]="z.photo" [alt]="z.name" width="480" height="270" />
+      <figcaption>
+        <strong>{{ z.name }}</strong>
+        <span>{{ z.blurb }}</span>
+      </figcaption>
+    </figure>
+  }
+}
+
+<ul class="log" aria-label="What the guards are shouting">
+  @for (line of game.shouts(); track $index) {
+    <li>📣 {{ line }}</li>
+  }
+</ul>
+
+<div class="toasts">
+  @for (t of game.toasts(); track t.id) {
+    <div class="toast">{{ t.text }}</div>
+  }
+</div>
+
+<div class="bottom">
+  <div class="stamina" [class.tired]="game.hud().exhausted">
+    <span>{{ game.hud().exhausted ? 'OUT OF BREATH' : game.hud().boost > 0 ? '🚲 BOOST' : 'STAMINA' }}</span>
+    <div class="bar"><i [style.width.%]="game.staminaPct()"></i></div>
+  </div>
+</div>
+
+<button
+  type="button"
+  class="sprint"
+  (pointerdown)="game.sprintButton.set(true)"
+  (pointerup)="game.sprintButton.set(false)"
+  (pointercancel)="game.sprintButton.set(false)"
+  (pointerleave)="game.sprintButton.set(false)"
+  (contextmenu)="$event.preventDefault()"
+>
+  SPRINT
+</button>
