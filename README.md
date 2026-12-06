@@ -1,4 +1,4 @@
-It is a chase game or a running game made by monster(Abhishek Kumar), Tested by- Manas Pandey, Aman Gupta . It is totally made do fun and on fictional bases . enjoy the game .
+It is a chase game or a running game made by monster(Abhishek Kumar), It is totally made do fun and on fictional bases . enjoy the game .
 
 
 https://campus-escape-gold.vercel.app/
