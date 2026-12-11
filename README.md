@@ -1,9 +1,11 @@
 It is a chase game or a running game made by the Monster(Abhishek Kumar), It is totally made do fun and on fictional bases . enjoy the game .
 
+if any complain contact to developer through any mode.
+
 
 https://campus-escape-gold.vercel.app/
-you can also play at site
 
+you can also play at site.
 
 
 
